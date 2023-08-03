@@ -1,5 +1,6 @@
 credentialwallet_gatewayアプリケーションを実際に動かすにあたって、Microsoft Entra（Azure AD）の環境構築が必要となる。
 ここでは公式ドキュメントを参照しつつ、手順を記載する。
+公式Doc: https://learn.microsoft.com/ja-jp/azure/active-directory/verifiable-credentials/verifiable-credentials-configure-tenant
 
 # 環境構築でやること（リスト）
 
