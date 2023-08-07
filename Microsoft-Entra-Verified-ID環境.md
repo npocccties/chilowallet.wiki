@@ -47,99 +47,102 @@ credentialwallet_gatewayアプリケーションを実際に動かすにあた�
 
 manifestfileの定義例
 
-{xxx} は各環境に合わせて設定される値
-
+表示の定義（ロゴは仮でHTMLの画像に設定）
 ```
 {
-  "id": "5cf0d8f2-1e74-a87f-4a62-48df72c0da2c",
-  "display": {
-    "locale": "en-US",
-    "contract": "https://beta.did.msidentity.com/v1.0/tenants/{xxx}/verifiableCredentials/contracts/{xxx}/manifest",
-    "card": {
-      "title": "test badge",
-      "issuedBy": "New Site",
-      "backgroundColor": "#ffffff",
-      "textColor": "#000000",
-      "logo": {
-        "uri": "https://{任意のロゴのURL}",
-        "description": "{REPLACE-WITH-DESCRIPTION-OF-LOGO}"
-      },
-      "description": "test badge"
+  "locale": "en-US",
+  "card": {
+    "backgroundColor": "#ffffff",
+    "description": "test badge",
+    "issuedBy": "New Site",
+    "textColor": "#000000",
+    "title": "test badge",
+    "logo": {
+      "description": "{REPLACE-WITH-DESCRIPTION-OF-LOGO}",
+      "uri": "https://www.w3.org/html/logo/downloads/HTML5_Logo_512.png"
+    }
+  },
+  "consent": {
+    "instructions": "Show your verified Open Badge to get your card",
+    "title": "Do you want to get your Verified Credential testBadge card?"
+  },
+  "claims": [
+    {
+      "claim": "vc.credentialSubject.photo",
+      "label": "Badge picture",
+      "type": "image/jpg;base64url"
     },
-    "consent": {
-      "title": "Do you want to get your Verified Credential testBadge card?",
-      "instructions": "Show your verified Open Badge to get your card"
+    {
+      "claim": "vc.credentialSubject.email",
+      "label": "Email Address",
+      "type": "String"
     },
-    "claims": {
-      "vc.credentialSubject.photo": {
-        "type": "image/jpg;base64url",
-        "label": "Badge picture"
-      },
-      "vc.credentialSubject.email": {
-        "type": "String",
-        "label": "Email Address"
-      },
-      "vc.credentialSubject.verificationURL": {
-        "type": "String",
-        "label": "Verification URL"
-      },
-      "vc.credentialSubject.issued": {
-        "type": "String",
-        "label": "issued date"
-      },
-      "vc.credentialSubject.expire": {
-        "type": "String",
-        "label": "expiration date"
+    {
+      "claim": "vc.credentialSubject.verificationURL",
+      "label": "Verification URL",
+      "type": "String"
+    },
+    {
+      "claim": "vc.credentialSubject.issued",
+      "label": "issued date",
+      "type": "String"
+    },
+    {
+      "claim": "vc.credentialSubject.expire",
+      "label": "expiration date",
+      "type": "String"
+    }
+  ]
+}
+```
+ルールの定義
+```
+{
+  "attestations": {
+    "idTokenHints": [
+      {
+        "mapping": [
+          {
+            "outputClaim": "photo",
+            "required": false,
+            "inputClaim": "photo",
+            "indexed": false
+          },
+          {
+            "outputClaim": "email",
+            "required": false,
+            "inputClaim": "email",
+            "indexed": false
+          },
+          {
+            "outputClaim": "verificationURL",
+            "required": false,
+            "inputClaim": "verificationURL",
+            "indexed": false
+          },
+          {
+            "outputClaim": "issued",
+            "required": false,
+            "inputClaim": "issued",
+            "indexed": false
+          },
+          {
+            "outputClaim": "expire",
+            "required": false,
+            "inputClaim": "expire",
+            "indexed": false
+          }
+        ],
+        "required": false
       }
-    },
-    "id": "display"
+    ]
   },
-  "input": {
-    "credentialIssuer": "https://beta.did.msidentity.com/v1.0/tenants/{xxx}/verifiableCredentials/issue",
-    "issuer": "did:web:{xxx}",
-    "attestations": {
-      "idTokens": [
-        {
-          "id": "https://self-issued.me",
-          "encrypted": false,
-          "claims": [
-            {
-              "claim": "photo",
-              "required": false,
-              "indexed": false
-            },
-            {
-              "claim": "email",
-              "required": false,
-              "indexed": false
-            },
-            {
-              "claim": "verificationURL",
-              "required": false,
-              "indexed": false
-            },
-            {
-              "claim": "issued",
-              "required": false,
-              "indexed": false
-            },
-            {
-              "claim": "expire",
-              "required": false,
-              "indexed": false
-            }
-          ],
-          "required": false,
-          "configuration": "https://self-issued.me",
-          "client_id": "",
-          "redirect_uri": ""
-        }
-      ]
-    },
-    "id": "input"
-  },
-  "iss": "did:web:{xxx}",
-  "iat": 1691377742
+  "validityInterval": 2592000,
+  "vc": {
+    "type": [
+      "OpenBadgeV2"
+    ]
+  }
 }
 ```
 
