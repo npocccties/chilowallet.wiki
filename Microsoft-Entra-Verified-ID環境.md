@@ -44,8 +44,11 @@ credentialwallet_gatewayアプリケーションを実際に動かすにあた�
         - 表示の定義、ルールの定義を入力
         
 ルール定義に関しては、下記のようにOpenBadgeの発行情報を含んだ形でのルール定義を行う
+
 manifestfileの定義例
+
 {xxx} は各環境に合わせて設定される値
+
 ```
 {
   "id": "5cf0d8f2-1e74-a87f-4a62-48df72c0da2c",
