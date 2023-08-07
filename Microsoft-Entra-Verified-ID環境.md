@@ -42,6 +42,104 @@ credentialwallet_gatewayアプリケーションを実際に動かすにあた�
 - 「検証可能な資格情報」 > 「資格情報」より、資格情報の追加
     - カスタム資格情報を作成
         - 表示の定義、ルールの定義を入力
+        
+ルール定義に関しては、下記のようにOpenBadgeの発行情報を含んだ形でのルール定義を行う
+manifestfileの定義例
+{xxx} は各環境に合わせて設定される値
+```
+{
+  "id": "5cf0d8f2-1e74-a87f-4a62-48df72c0da2c",
+  "display": {
+    "locale": "en-US",
+    "contract": "https://beta.did.msidentity.com/v1.0/tenants/{xxx}/verifiableCredentials/contracts/{xxx}/manifest",
+    "card": {
+      "title": "test badge",
+      "issuedBy": "New Site",
+      "backgroundColor": "#ffffff",
+      "textColor": "#000000",
+      "logo": {
+        "uri": "https://{xxx}",
+        "description": "{REPLACE-WITH-DESCRIPTION-OF-LOGO}"
+      },
+      "description": "test badge"
+    },
+    "consent": {
+      "title": "Do you want to get your Verified Credential testBadge card?",
+      "instructions": "Show your verified Open Badge to get your card"
+    },
+    "claims": {
+      "vc.credentialSubject.photo": {
+        "type": "image/jpg;base64url",
+        "label": "Badge picture"
+      },
+      "vc.credentialSubject.email": {
+        "type": "String",
+        "label": "Email Address"
+      },
+      "vc.credentialSubject.verificationURL": {
+        "type": "String",
+        "label": "Verification URL"
+      },
+      "vc.credentialSubject.issued": {
+        "type": "String",
+        "label": "issued date"
+      },
+      "vc.credentialSubject.expire": {
+        "type": "String",
+        "label": "expiration date"
+      }
+    },
+    "id": "display"
+  },
+  "input": {
+    "credentialIssuer": "https://beta.did.msidentity.com/v1.0/tenants/{xxx}/verifiableCredentials/issue",
+    "issuer": "did:web:{xxx}",
+    "attestations": {
+      "idTokens": [
+        {
+          "id": "https://self-issued.me",
+          "encrypted": false,
+          "claims": [
+            {
+              "claim": "photo",
+              "required": false,
+              "indexed": false
+            },
+            {
+              "claim": "email",
+              "required": false,
+              "indexed": false
+            },
+            {
+              "claim": "verificationURL",
+              "required": false,
+              "indexed": false
+            },
+            {
+              "claim": "issued",
+              "required": false,
+              "indexed": false
+            },
+            {
+              "claim": "expire",
+              "required": false,
+              "indexed": false
+            }
+          ],
+          "required": false,
+          "configuration": "https://self-issued.me",
+          "client_id": "",
+          "redirect_uri": ""
+        }
+      ]
+    },
+    "id": "input"
+  },
+  "iss": "did:web:{xxx}",
+  "iat": 1691377742
+}
+```
+
 
 ## アプリケーションをAzure ADに登録する
 
