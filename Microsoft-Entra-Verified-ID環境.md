@@ -61,7 +61,7 @@ manifestfileの定義例
       "backgroundColor": "#ffffff",
       "textColor": "#000000",
       "logo": {
-        "uri": "https://{xxx}",
+        "uri": "https://{任意のロゴのURL}",
         "description": "{REPLACE-WITH-DESCRIPTION-OF-LOGO}"
       },
       "description": "test badge"
